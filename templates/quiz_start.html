@@ -1,0 +1,35 @@
+<!-- templates/quiz_start.html -->
+{% extends "base.html" %}
+{% block title %}{{ chapter.title }} &bull; Quiz{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="cardPad">
+      <div class="row">
+        <div>
+          <h2 class="hubTitle">Quiz Setup</h2>
+          <p class="hubSub">{{ chapter.title }}</p>
+        </div>
+        <span class="chip">{{ total_questions }} total questions</span>
+      </div>
+
+      <div style="height:14px"></div>
+      <div class="divider"></div>
+      <div style="height:14px"></div>
+
+      {% if quiz_error %}
+        <div class="opt wrong" style="margin:0 0 14px 0;">
+          <div style="font-weight:750;">Quiz content unavailable for this chapter.</div>
+          <div class="muted">{{ quiz_error }}</div>
+        </div>
+      {% endif %}
+
+      <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btnPrimary" type="submit" {% if quiz_error %}disabled{% endif %}>Start Quiz</button>
+        <div style="height:10px"></div>
+        <p class="muted" style="margin:0;">Quiz only mode.</p>
+      </form>
+    </div>
+  </div>
+{% endblock %}

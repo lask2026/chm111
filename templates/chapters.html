@@ -1,0 +1,79 @@
+<!-- templates/chapters.html -->
+{% extends "base.html" %}
+{% block title %}CHM 111{% endblock %}
+
+{% block content %}
+  <h1 class="pageTitle">CHM 111</h1>
+  <p class="subtitle">Choose an exam block, then start a quiz.</p>
+
+  {% if not exams %}
+    <div class="card">
+      <div class="cardPad">
+        <b>No exams found.</b>
+        <div class="muted">Check that chapters.csv exists and is valid.</div>
+      </div>
+    </div>
+  {% else %}
+    {% set ns = namespace(has_later=false) %}
+
+    <div class="examGridTop">
+      {% for exam in exams %}
+        {% set is_later = (exam.key == 'block4') or ('later semester' in exam.title|lower) or ('chm 112' in exam.title|lower) %}
+        {% if not is_later %}
+          <div class="examCard">
+<div class="examHeader">
+  {% if ' Test ' in exam.title %}
+    {% set parts = exam.title.split(' Test ', 1) %}
+    <div>{{ parts[0] }}</div>
+    <div style="margin-top:6px; font-weight:700; font-size:13px; opacity:0.92;">
+      Test {{ parts[1] }}
+    </div>
+  {% else %}
+    <div>{{ exam.title }}</div>
+  {% endif %}
+</div>
+            <div class="chapterList">
+              {% for ch in exam.chapters %}
+                <a class="chapterLink" href="{{ url_for('chapter_quiz', chapter_key=ch.key) }}">
+                  <span class="chapterName">{{ ch.title }}</span>
+                  <span class="chapterChevron">&rsaquo;</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% for exam in exams %}
+      {% set is_later = (exam.key == 'block4') or ('later semester' in exam.title|lower) or ('chm 112' in exam.title|lower) %}
+      {% if is_later %}
+        {% set ns.has_later = true %}
+      {% endif %}
+    {% endfor %}
+
+    {% if ns.has_later %}
+      <h2 class="sectionTitle">Later Semester</h2>
+      <div class="examGridBottom">
+        {% for exam in exams %}
+          {% set is_later = (exam.key == 'block4') or ('later semester' in exam.title|lower) or ('chm 112' in exam.title|lower) %}
+          {% if is_later %}
+            <div class="examCard laterSemester">
+              <div class="examHeader">
+                <div>{{ exam.title }}</div>
+              </div>
+              <div class="chapterList">
+                {% for ch in exam.chapters %}
+                  <a class="chapterLink" href="{{ url_for('chapter_quiz', chapter_key=ch.key) }}">
+                    <span class="chapterName">{{ ch.title }}</span>
+                    <span class="chapterChevron">&rsaquo;</span>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endblock %}

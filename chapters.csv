@@ -1,0 +1,25 @@
+exam_id,exam_title,chapter_id,chapter_title,order,quiz_file
+Block 1,CHM 111 Exam 1 Date 3/31 ,Chapter 1,Science and Measurement,1,chapter1_questions.csv
+Block 1,CHM 111 Exam 1 Date 3/31 ,Chapter 2,Atoms and the Periodic Table,2,chapter2_questions.csv
+Block 1,CHM 111 Exam 1 Date 3/31 ,Chapter 3,Compounds and the Mole,3,chapter3_questions.csv
+Block 1,CHM 111 Exam 1 Date 3/31 ,Chapter 4,Chemical Reactions,4,chapter4_questions.csv
+Block 1,CHM 111 Exam 1 Date 3/31 ,Chapter 5,Stoichiometry,5,chapter5_questions.csv
+Block 3,CHM 111 Exam 3 Date 5/1,Chapter 6,Thermochemistry,6,chapter6_questions.csv
+Block 3,CHM 111 Exam 3 Date 5/1,Chapter 7,Gases,7,chapter7_questions.csv
+Block 2,CHM 111 Exam 2 Date 4/14,Chapter 4,Chemical Reactions,4,chapter4_questions.csv
+Block 2,CHM 111 Exam 2 Date 4/14,Chapter 8,The Quantum Model of the Atom,8,chapter8_questions.csv
+Block 2,CHM 111 Exam 2 Date 4/14,Chapter 9,Periodicity and Ionic Bonding,9,chapter9_questions.csv
+Block 3,CHM 111 Exam 3 Date 5/1,Chapter 10,Covalent Bonding,10,chapter10_questions.csv
+Block 3,CHM 111 Exam 3 Date 5/1,Chapter 11,Molecular Shape and Bonding Theories,11,chapter11_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 12,Liquids and Solids,12,chapter12_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 13,Solutions,13,chapter13_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 14,Chemical Kinetics,14,chapter14_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 15,Chemical Equilibrium,15,chapter15_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 16,Acids and Bases,16,chapter16_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 17,Aqueous Equilibria,17,chapter17_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 18,Chemical Thermodynamics,18,chapter18_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 19,Electrochemistry,19,chapter19_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 20,Nuclear Chemistry,20,chapter20_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 21,Organic Chemistry,21,chapter21_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 22,Coordination Chemistry,22,chapter22_questions.csv
+Block 4,CHM 112 Chapters 12-23 (Later Semester),Chapter 23,Biochemistry,23,chapter23_questions.csv
